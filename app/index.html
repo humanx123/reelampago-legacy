@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reelámpago: haz tu reel</title>
+  <meta name="theme-color" content="#1b2cc1" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../src/base.css" />
+  <link rel="stylesheet" href="../src/app.css" />
+</head>
+<body>
+  <p class="aviso-proto">Prototipo: la cuenta y los pagos se simulan en este navegador.</p>
+  <header class="tablero">
+    <a class="marca" href="../">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M18 2 5 18h9l-2 12 13-16h-9z" fill="#ffd23f" stroke="#0a0f3c" stroke-width="2.2" stroke-linejoin="round"/></svg>
+      Reelámpago
+    </a>
+    <div class="cuota" id="cuota" aria-live="polite"></div>
+    <a class="boton secundario" href="../#precios" id="mejorar">Mejorar plan</a>
+  </header>
+
+  <main class="taller">
+    <form class="pasos-app" id="form" autocomplete="off">
+      <fieldset class="paso">
+        <legend><span>1</span>¿Qué quieres contar?</legend>
+        <div class="recetas-app" id="recetas"></div>
+      </fieldset>
+
+      <fieldset class="paso">
+        <legend><span>2</span>Tus datos</legend>
+        <p class="nota" id="receta-hint"></p>
+        <div class="campos" id="campos"></div>
+        <label class="foto" id="foto-campo" hidden>
+          <span>Foto del producto (opcional)</span>
+          <input type="file" accept="image/*" id="foto" />
+        </label>
+        <div id="ia-zona" hidden class="ia-zona">
+          <button type="button" class="boton secundario" id="ia-btn">⚡ Escribir el guion con IA</button>
+          <p class="nota" id="ia-nota"></p>
+        </div>
+      </fieldset>
+
+      <fieldset class="paso">
+        <legend><span>3</span>Tu estilo</legend>
+        <div class="grupo">
+          <span class="etiqueta">Colores</span>
+          <div class="colores" id="colores" role="radiogroup" aria-label="Colores"></div>
+        </div>
+        <div class="grupo">
+          <span class="etiqueta">Animación</span>
+          <div class="opciones" id="looks" role="radiogroup" aria-label="Animación"></div>
+        </div>
+        <div class="grupo">
+          <span class="etiqueta">Música</span>
+          <div class="opciones" id="musica" role="radiogroup" aria-label="Música"></div>
+        </div>
+      </fieldset>
+    </form>
+
+    <aside class="vista" aria-label="Vista previa">
+      <div class="telefono-app"><canvas id="preview" role="img" aria-label="Vista previa del reel"></canvas></div>
+      <p class="datos-reel" id="datos-reel"></p>
+      <button class="boton grande" id="exportar" type="button">Descargar MP4</button>
+      <div class="progreso" id="progreso" hidden>
+        <div class="barra-prog"><i id="prog-i"></i></div>
+        <span id="prog-t">Preparando…</span>
+        <button class="boton secundario chico" id="cancelar" type="button">Cancelar</button>
+      </div>
+      <a class="boton rosa grande" id="descarga" hidden download>Guardar el video</a>
+      <p class="nota" id="aviso"></p>
+    </aside>
+  </main>
+
+  <details class="ajustes">
+    <summary>Ajustes del prototipo</summary>
+    <div class="ajustes-cuerpo">
+      <p class="nota">Para probar la cuota y el reinicio sin esperar.</p>
+      <div class="fila-botones">
+        <button class="boton secundario chico" id="medianoche" type="button">Simular medianoche</button>
+        <button class="boton secundario chico" id="reiniciar" type="button">Volver al plan Gratis</button>
+      </div>
+      <label class="campo">
+        <span>Motor de IA para el dato viral (dirección compatible con OpenAI, p. ej. tu FreeLLMAPI local)</span>
+        <input id="motor-url" placeholder="http://127.0.0.1:31415" inputmode="url" />
+      </label>
+      <label class="campo">
+        <span>Llave del motor (se queda en este navegador)</span>
+        <input id="motor-key" type="password" placeholder="Opcional" />
+      </label>
+      <p class="nota">En el producto real la IA la pone el negocio desde su servidor y el usuario no configura nada.</p>
+    </div>
+  </details>
+
+  <dialog class="caja" id="muro" aria-labelledby="muro-t">
+    <form method="dialog" class="caja-cuerpo">
+      <h2 id="muro-t">Se acabaron tus reels de hoy</h2>
+      <p id="muro-por"></p>
+      <div class="muro-opciones" id="muro-opciones"></div>
+      <p class="nota">Pago simulado: no se cobra nada.</p>
+      <button class="boton secundario" value="cerrar">Esperar al reinicio</button>
+    </form>
+  </dialog>
+
+  <script type="module" src="../src/app.js"></script>
+</body>
+</html>

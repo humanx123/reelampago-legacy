@@ -1,0 +1,63 @@
+/* Reelámpago tokens: hand-painted Mexican shop signs (rotulación) + a bolt of lightning. */
+:root {
+  --cobalto: #1b2cc1;
+  --tinta: #0a0f3c;
+  --amarillo: #ffd23f;
+  --rosa: #e4007c;
+  --papel: #eef1ff;
+  --blanco: #ffffff;
+  --gris: #4a5285;
+  --linea: #c9d0f5;
+  --display: 'Bricolage Grotesque', 'Arial Black', system-ui, sans-serif;
+  --texto: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --r-chico: 6px;
+  --r-letrero: 14px;
+  --sombra-letrero: 6px 6px 0 var(--tinta);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; font-family: var(--texto); font-size: 1.0625rem; line-height: 1.55; color: var(--tinta); background: var(--papel);
+}
+[hidden] { display: none !important; }
+img, canvas, video { display: block; max-width: 100%; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.02; margin: 0; letter-spacing: -0.02em; }
+p { margin: 0; }
+a { color: inherit; }
+button, input, textarea, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--rosa); outline-offset: 3px; border-radius: 4px; }
+
+.marca { display: inline-flex; align-items: center; gap: .45rem; font-family: var(--display); font-weight: 800; font-size: 1.35rem; text-decoration: none; letter-spacing: -0.03em; }
+.marca svg { width: 1.6rem; height: 1.6rem; }
+
+/* Buttons look like painted plates: flat colour, ink outline, hard offset shadow that collapses when pressed. */
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: .7rem 1.3rem;
+  font-family: var(--display); font-weight: 700; font-size: 1.05rem; text-decoration: none; cursor: pointer;
+  border: 2.5px solid var(--tinta); border-radius: var(--r-chico); background: var(--amarillo); color: var(--tinta);
+  box-shadow: 4px 4px 0 var(--tinta); transition: transform .08s, box-shadow .08s;
+}
+.boton:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--tinta); }
+.boton.secundario { background: var(--blanco); }
+.boton.rosa { background: var(--rosa); color: var(--blanco); }
+.boton[disabled] { opacity: .5; cursor: not-allowed; }
+
+.aviso-proto { background: var(--tinta); color: var(--amarillo); text-align: center; font-size: .9rem; padding: .4rem 1rem; }
+
+/* Modal (simulated checkout) */
+dialog.caja { border: 3px solid var(--tinta); border-radius: var(--r-letrero); padding: 0; max-width: min(460px, 94vw); box-shadow: var(--sombra-letrero); color: var(--tinta); }
+dialog.caja::backdrop { background: rgb(10 15 60 / .55); }
+.caja-cuerpo { padding: 1.5rem; display: grid; gap: 1rem; }
+.caja-cuerpo h2 { font-size: 1.6rem; }
+.caja-total { display: flex; justify-content: space-between; align-items: baseline; border-block: 2px dashed var(--linea); padding: .8rem 0; font-size: 1.05rem; }
+.caja-total strong { font-family: var(--display); font-size: 1.8rem; }
+.metodos { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+.metodos label { border: 2px solid var(--linea); border-radius: var(--r-chico); padding: .6rem .4rem; text-align: center; cursor: pointer; font-size: .95rem; }
+.metodos input { position: absolute; opacity: 0; pointer-events: none; }
+.metodos label:has(input:checked) { border-color: var(--tinta); background: var(--amarillo); }
+.metodos label:has(input:focus-visible) { outline: 3px solid var(--rosa); outline-offset: 2px; }
+.nota { font-size: .9rem; color: var(--gris); }
+.fila-botones { display: flex; gap: .6rem; flex-wrap: wrap; }
+.fila-botones .boton { flex: 1 1 auto; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
